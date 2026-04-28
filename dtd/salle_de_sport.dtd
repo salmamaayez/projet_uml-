@@ -1,0 +1,109 @@
+<!-- ================================================ -->
+<!-- 🏋️ DTD - Gestion Salle de Sport                -->
+<!-- Ce DTD définit la structure du document XML     -->
+<!-- Note: Non lié au XML (XSD utilisé à la place)  -->
+<!-- ================================================ -->
+
+<!ELEMENT salleDeSportSystem (salles, activites, coachs, membres, abonnements, seances, paiements, avis)>
+
+<!-- ========== SALLES ========== -->
+<!ELEMENT salles (salle+)>
+<!ELEMENT salle (nom, adresse, ville, telephone, capacite, horaires, equipements)>
+<!ATTLIST salle id ID #REQUIRED>
+
+<!ELEMENT horaires (ouverture, fermeture)>
+<!ELEMENT ouverture (#PCDATA)>
+<!ELEMENT fermeture (#PCDATA)>
+
+<!ELEMENT equipements (equipement+)>
+<!ELEMENT equipement (#PCDATA)>
+
+<!-- ========== ACTIVITÉS ========== -->
+<!ELEMENT activites (activite+)>
+<!ELEMENT activite (nom, type, niveau, duree, description, caloriesBrulees)>
+<!ATTLIST activite id ID #REQUIRED>
+
+<!ELEMENT type (#PCDATA)>
+<!ELEMENT niveau (#PCDATA)>
+<!ELEMENT duree (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT caloriesBrulees (#PCDATA)>
+
+<!-- ========== COACHS ========== -->
+<!ELEMENT coachs (coach+)>
+<!ELEMENT coach (nom, specialite, certification, experience, rating, telephone, salleRef)>
+<!ATTLIST coach id ID #REQUIRED>
+
+<!ELEMENT specialite (#PCDATA)>
+<!ELEMENT certification (#PCDATA)>
+<!ELEMENT experience (#PCDATA)>
+<!ELEMENT rating (#PCDATA)>
+
+<!-- ========== MEMBRES ========== -->
+<!ELEMENT membres (membre+)>
+<!ELEMENT membre (nom, prenom, email, telephone, dateInscription, dateNaissance, sexe, statut, objectif)>
+<!ATTLIST membre id ID #REQUIRED>
+
+<!ELEMENT prenom (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+<!ELEMENT dateInscription (#PCDATA)>
+<!ELEMENT dateNaissance (#PCDATA)>
+<!ELEMENT sexe (#PCDATA)>
+<!ELEMENT objectif (#PCDATA)>
+
+<!-- ========== ABONNEMENTS ========== -->
+<!ELEMENT abonnements (abonnement+)>
+<!ELEMENT abonnement (membreRef, salleRef, type, prix, dateDebut, dateFin, statut)>
+<!ATTLIST abonnement id ID #REQUIRED>
+
+<!ELEMENT prix (#PCDATA)>
+<!ELEMENT dateDebut (#PCDATA)>
+<!ELEMENT dateFin (#PCDATA)>
+
+<!-- ========== SÉANCES ========== -->
+<!ELEMENT seances (seance+)>
+<!ELEMENT seance (activiteRef, coachRef, salleRef, jour, heure, capaciteMax, inscrits)>
+<!ATTLIST seance id ID #REQUIRED>
+
+<!ELEMENT jour (#PCDATA)>
+<!ELEMENT heure (#PCDATA)>
+<!ELEMENT capaciteMax (#PCDATA)>
+<!ELEMENT inscrits (#PCDATA)>
+
+<!-- ========== PAIEMENTS ========== -->
+<!ELEMENT paiements (paiement+)>
+<!ELEMENT paiement (membreRef, montant, date, methode, statut)>
+<!ATTLIST paiement id ID #REQUIRED>
+
+<!ELEMENT montant (#PCDATA)>
+<!ELEMENT methode (#PCDATA)>
+
+<!-- ========== AVIS ========== -->
+<!ELEMENT avis (avisCoach+)>
+<!ELEMENT avisCoach (membreRef, coachRef, note, commentaire, date)>
+<!ATTLIST avisCoach id ID #REQUIRED>
+
+<!ELEMENT note (#PCDATA)>
+<!ELEMENT commentaire (#PCDATA)>
+
+<!-- ========== ÉLÉMENTS COMMUNS ========== -->
+<!ELEMENT nom (#PCDATA)>
+<!ELEMENT adresse (#PCDATA)>
+<!ELEMENT ville (#PCDATA)>
+<!ELEMENT telephone (#PCDATA)>
+<!ELEMENT capacite (#PCDATA)>
+<!ELEMENT statut (#PCDATA)>
+<!ELEMENT date (#PCDATA)>
+
+<!-- ========== RÉFÉRENCES ========== -->
+<!ELEMENT membreRef EMPTY>
+<!ATTLIST membreRef ref IDREF #REQUIRED>
+
+<!ELEMENT salleRef EMPTY>
+<!ATTLIST salleRef ref IDREF #REQUIRED>
+
+<!ELEMENT coachRef EMPTY>
+<!ATTLIST coachRef ref IDREF #REQUIRED>
+
+<!ELEMENT activiteRef EMPTY>
+<!ATTLIST activiteRef ref IDREF #REQUIRED>

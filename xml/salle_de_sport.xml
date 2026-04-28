@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="../xsl/salle_de_sport.xsl"?>
+<salleDeSportSystem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../xsd/salle_de_sport.xsd">
+
+    <!-- =============================== -->
+    <!-- 🏢 SALLES DE SPORT              -->
+    <!-- =============================== -->
+    <salles>
+        <salle id="S1">
+            <nom>FitnessPro Centre</nom>
+            <adresse>12 Avenue de la République</adresse>
+            <ville>Tunis</ville>
+            <telephone>+216 71 234 567</telephone>
+            <capacite>200</capacite>
+            <horaires>
+                <ouverture>06:00</ouverture>
+                <fermeture>23:00</fermeture>
+            </horaires>
+            <equipements>
+                <equipement>Tapis de course</equipement>
+                <equipement>Vélo elliptique</equipement>
+                <equipement>Banc de musculation</equipement>
+                <equipement>Piscine olympique</equipement>
+                <equipement>Ring de boxe</equipement>
+            </equipements>
+        </salle>
+
+        <salle id="S2">
+            <nom>PowerGym Lac</nom>
+            <adresse>45 Rue du Lac</adresse>
+            <ville>Tunis</ville>
+            <telephone>+216 71 345 678</telephone>
+            <capacite>150</capacite>
+            <horaires>
+                <ouverture>07:00</ouverture>
+                <fermeture>22:00</fermeture>
+            </horaires>
+            <equipements>
+                <equipement>Haltères</equipement>
+                <equipement>Machine Smith</equipement>
+                <equipement>Cage à squat</equipement>
+                <equipement>Rameur</equipement>
+            </equipements>
+        </salle>
+
+        <salle id="S3">
+            <nom>ZenFit Sousse</nom>
+            <adresse>8 Boulevard Hedi Chaker</adresse>
+            <ville>Sousse</ville>
+            <telephone>+216 73 456 789</telephone>
+            <capacite>120</capacite>
+            <horaires>
+                <ouverture>06:30</ouverture>
+                <fermeture>22:30</fermeture>
+            </horaires>
+            <equipements>
+                <equipement>Tapis de yoga</equipement>
+                <equipement>Swiss ball</equipement>
+                <equipement>TRX</equipement>
+                <equipement>Kettlebell</equipement>
+                <equipement>Vélo spinning</equipement>
+            </equipements>
+        </salle>
+    </salles>
+
+
+    <!-- =============================== -->
+    <!-- 🏃 ACTIVITÉS                    -->
+    <!-- =============================== -->
+    <activites>
+        <activite id="A1">
+            <nom>Musculation</nom>
+            <type>musculation</type>
+            <niveau>tous niveaux</niveau>
+            <duree>90</duree>
+            <description>Entraînement complet avec poids libres et machines guidées</description>
+            <caloriesBrulees>450</caloriesBrulees>
+        </activite>
+
+        <activite id="A2">
+            <nom>Cardio HIIT</nom>
+            <type>cardio</type>
+            <niveau>intermédiaire</niveau>
+            <duree>45</duree>
+            <description>Entraînement fractionné haute intensité pour brûler un max de calories</description>
+            <caloriesBrulees>600</caloriesBrulees>
+        </activite>
+
+        <activite id="A3">
+            <nom>Yoga Vinyasa</nom>
+            <type>yoga</type>
+            <niveau>débutant</niveau>
+            <duree>60</duree>
+            <description>Flow dynamique reliant respiration et mouvement</description>
+            <caloriesBrulees>250</caloriesBrulees>
+        </activite>
+
+        <activite id="A4">
+            <nom>Boxe Anglaise</nom>
+            <type>combat</type>
+            <niveau>intermédiaire</niveau>
+            <duree>60</duree>
+            <description>Technique de frappe, esquive et jeu de jambes</description>
+            <caloriesBrulees>700</caloriesBrulees>
+        </activite>
+
+        <activite id="A5">
+            <nom>Natation</nom>
+            <type>aquatique</type>
+            <niveau>tous niveaux</niveau>
+            <duree>60</duree>
+            <description>Cours de natation avec perfectionnement des 4 nages</description>
+            <caloriesBrulees>500</caloriesBrulees>
+        </activite>
+
+        <activite id="A6">
+            <nom>CrossFit</nom>
+            <type>cardio</type>
+            <niveau>avancé</niveau>
+            <duree>50</duree>
+            <description>WOD intense combinant haltérophilie, gymnastique et cardio</description>
+            <caloriesBrulees>800</caloriesBrulees>
+        </activite>
+
+        <activite id="A7">
+            <nom>Pilates</nom>
+            <type>yoga</type>
+            <niveau>débutant</niveau>
+            <duree>55</duree>
+            <description>Renforcement du core et amélioration de la posture</description>
+            <caloriesBrulees>300</caloriesBrulees>
+        </activite>
+
+        <activite id="A8">
+            <nom>Zumba</nom>
+            <type>cardio</type>
+            <niveau>tous niveaux</niveau>
+            <duree>60</duree>
+            <description>Danse fitness sur des rythmes latinos entraînants</description>
+            <caloriesBrulees>550</caloriesBrulees>
+        </activite>
+    </activites>
+
+
+    <!-- =============================== -->
+    <!-- 🏆 COACHS                       -->
+    <!-- =============================== -->
+    <coachs>
+        <coach id="C1">
+            <nom>salma maayez</nom>
+            <specialite>Musculation</specialite>
+            <certification>NSCA-CPT</certification>
+            <experience>8</experience>
+            <rating>4.9</rating>
+            <telephone>+216 55 111 222</telephone>
+            <salleRef ref="S1"/>
+        </coach>
+
+        <coach id="C2">
+            <nom>tasnim ag</nom>
+            <specialite>Yoga &amp; Pilates</specialite>
+            <certification>Yoga Alliance RYT-500</certification>
+            <experience>6</experience>
+            <rating>4.8</rating>
+            <telephone>+216 55 333 444</telephone>
+            <salleRef ref="S3"/>
+        </coach>
+
+        <coach id="C3">
+            <nom>salmaa almaayeez</nom>
+            <specialite>Boxe &amp; MMA</specialite>
+            <certification>Fédération Tunisienne de Boxe</certification>
+            <experience>12</experience>
+            <rating>4.7</rating>
+            <telephone>+216 55 555 666</telephone>
+            <salleRef ref="S1"/>
+        </coach>
+
+        <coach id="C4">
+            <nom>tesnim aguir</nom>
+            <specialite>Cardio &amp; HIIT</specialite>
+            <certification>ACE Certified</certification>
+            <experience>5</experience>
+            <rating>4.6</rating>
+            <telephone>+216 55 777 888</telephone>
+            <salleRef ref="S2"/>
+        </coach>
+
+        <coach id="C5">
+            <nom>ammar jmal</nom>
+            <specialite>CrossFit</specialite>
+            <certification>CrossFit Level 3</certification>
+            <experience>10</experience>
+            <rating>4.9</rating>
+            <telephone>+216 55 999 000</telephone>
+            <salleRef ref="S2"/>
+        </coach>
+    </coachs>
+
+
+    <!-- =============================== -->
+    <!-- 👥 MEMBRES                      -->
+    <!-- =============================== -->
+    <membres>
+        <membre id="M1">
+            <nom>Ben Ali</nom>
+            <prenom>Ahmed</prenom>
+            <email>ahmed.benali@email.com</email>
+            <telephone>+216 22 111 111</telephone>
+            <dateInscription>2025-01-15</dateInscription>
+            <dateNaissance>1995-03-20</dateNaissance>
+            <sexe>homme</sexe>
+            <statut>actif</statut>
+            <objectif>Prise de masse</objectif>
+        </membre>
+
+        <membre id="M2">
+            <nom>Jebali</nom>
+            <prenom>Fatma</prenom>
+            <email>fatma.jebali@email.com</email>
+            <telephone>+216 22 222 222</telephone>
+            <dateInscription>2025-02-10</dateInscription>
+            <dateNaissance>1998-07-12</dateNaissance>
+            <sexe>femme</sexe>
+            <statut>actif</statut>
+            <objectif>Perte de poids</objectif>
+        </membre>
+
+        <membre id="M3">
+            <nom>Khemiri</nom>
+            <prenom>Sami</prenom>
+            <email>sami.khemiri@email.com</email>
+            <telephone>+216 22 333 333</telephone>
+            <dateInscription>2024-11-05</dateInscription>
+            <dateNaissance>1990-11-08</dateNaissance>
+            <sexe>homme</sexe>
+            <statut>actif</statut>
+            <objectif>Remise en forme</objectif>
+        </membre>
+
+        <membre id="M4">
+            <nom>Mansour</nom>
+            <prenom>Amira</prenom>
+            <email>amira.mansour@email.com</email>
+            <telephone>+216 22 444 444</telephone>
+            <dateInscription>2025-03-01</dateInscription>
+            <dateNaissance>2000-01-25</dateNaissance>
+            <sexe>femme</sexe>
+            <statut>actif</statut>
+            <objectif>Flexibilité</objectif>
+        </membre>
+
+        <membre id="M5">
+            <nom>Chaabane</nom>
+            <prenom>Walid</prenom>
+            <email>walid.chaabane@email.com</email>
+            <telephone>+216 22 555 555</telephone>
+            <dateInscription>2024-06-20</dateInscription>
+            <dateNaissance>1988-09-15</dateNaissance>
+            <sexe>homme</sexe>
+            <statut>inactif</statut>
+            <objectif>Compétition</objectif>
+        </membre>
+
+        <membre id="M6">
+            <nom>Riahi</nom>
+            <prenom>Nour</prenom>
+            <email>nour.riahi@email.com</email>
+            <telephone>+216 22 666 666</telephone>
+            <dateInscription>2025-04-10</dateInscription>
+            <dateNaissance>1997-05-30</dateNaissance>
+            <sexe>femme</sexe>
+            <statut>actif</statut>
+            <objectif>Bien-être</objectif>
+        </membre>
+
+        <membre id="M7">
+            <nom>Hamdi</nom>
+            <prenom>Omar</prenom>
+            <email>omar.hamdi@email.com</email>
+            <telephone>+216 22 777 777</telephone>
+            <dateInscription>2024-09-01</dateInscription>
+            <dateNaissance>1992-12-03</dateNaissance>
+            <sexe>homme</sexe>
+            <statut>actif</statut>
+            <objectif>Endurance</objectif>
+        </membre>
+
+        <membre id="M8">
+            <nom>Maalej</nom>
+            <prenom>Yasmine</prenom>
+            <email>yasmine.maalej@email.com</email>
+            <telephone>+216 22 888 888</telephone>
+            <dateInscription>2025-01-20</dateInscription>
+            <dateNaissance>1999-08-18</dateNaissance>
+            <sexe>femme</sexe>
+            <statut>suspendu</statut>
+            <objectif>Self-défense</objectif>
+        </membre>
+    </membres>
+
+
+    <!-- =============================== -->
+    <!-- 💳 ABONNEMENTS                  -->
+    <!-- =============================== -->
+    <abonnements>
+        <abonnement id="AB1">
+            <membreRef ref="M1"/>
+            <salleRef ref="S1"/>
+            <type>annuel</type>
+            <prix>1200.00</prix>
+            <dateDebut>2025-01-15</dateDebut>
+            <dateFin>2026-01-15</dateFin>
+            <statut>actif</statut>
+        </abonnement>
+
+        <abonnement id="AB2">
+            <membreRef ref="M2"/>
+            <salleRef ref="S1"/>
+            <type>trimestriel</type>
+            <prix>400.00</prix>
+            <dateDebut>2025-02-10</dateDebut>
+            <dateFin>2025-05-10</dateFin>
+            <statut>actif</statut>
+        </abonnement>
+
+        <abonnement id="AB3">
+            <membreRef ref="M3"/>
+            <salleRef ref="S2"/>
+            <type>annuel</type>
+            <prix>1200.00</prix>
+            <dateDebut>2024-11-05</dateDebut>
+            <dateFin>2025-11-05</dateFin>
+            <statut>actif</statut>
+        </abonnement>
+
+        <abonnement id="AB4">
+            <membreRef ref="M4"/>
+            <salleRef ref="S3"/>
+            <type>mensuel</type>
+            <prix>150.00</prix>
+            <dateDebut>2025-04-01</dateDebut>
+            <dateFin>2025-05-01</dateFin>
+            <statut>actif</statut>
+        </abonnement>
+
+        <abonnement id="AB5">
+            <membreRef ref="M5"/>
+            <salleRef ref="S2"/>
+            <type>annuel</type>
+            <prix>1200.00</prix>
+            <dateDebut>2024-06-20</dateDebut>
+            <dateFin>2025-06-20</dateFin>
+            <statut>expiré</statut>
+        </abonnement>
+
+        <abonnement id="AB6">
+            <membreRef ref="M6"/>
+            <salleRef ref="S3"/>
+            <type>trimestriel</type>
+            <prix>400.00</prix>
+            <dateDebut>2025-04-10</dateDebut>
+            <dateFin>2025-07-10</dateFin>
+            <statut>actif</statut>
+        </abonnement>
+
+        <abonnement id="AB7">
+            <membreRef ref="M7"/>
+            <salleRef ref="S1"/>
+            <type>annuel</type>
+            <prix>1200.00</prix>
+            <dateDebut>2024-09-01</dateDebut>
+            <dateFin>2025-09-01</dateFin>
+            <statut>actif</statut>
+        </abonnement>
+
+        <abonnement id="AB8">
+            <membreRef ref="M8"/>
+            <salleRef ref="S1"/>
+            <type>mensuel</type>
+            <prix>150.00</prix>
+            <dateDebut>2025-01-20</dateDebut>
+            <dateFin>2025-02-20</dateFin>
+            <statut>suspendu</statut>
+        </abonnement>
+    </abonnements>
+
+
+    <!-- =============================== -->
+    <!-- 📅 SÉANCES / PLANNING           -->
+    <!-- =============================== -->
+    <seances>
+        <seance id="SE1">
+            <activiteRef ref="A1"/>
+            <coachRef ref="C1"/>
+            <salleRef ref="S1"/>
+            <jour>Lundi</jour>
+            <heure>08:00</heure>
+            <capaciteMax>20</capaciteMax>
+            <inscrits>18</inscrits>
+        </seance>
+
+        <seance id="SE2">
+            <activiteRef ref="A2"/>
+            <coachRef ref="C4"/>
+            <salleRef ref="S2"/>
+            <jour>Lundi</jour>
+            <heure>10:00</heure>
+            <capaciteMax>25</capaciteMax>
+            <inscrits>22</inscrits>
+        </seance>
+
+        <seance id="SE3">
+            <activiteRef ref="A3"/>
+            <coachRef ref="C2"/>
+            <salleRef ref="S3"/>
+            <jour>Mardi</jour>
+            <heure>09:00</heure>
+            <capaciteMax>15</capaciteMax>
+            <inscrits>15</inscrits>
+        </seance>
+
+        <seance id="SE4">
+            <activiteRef ref="A4"/>
+            <coachRef ref="C3"/>
+            <salleRef ref="S1"/>
+            <jour>Mardi</jour>
+            <heure>18:00</heure>
+            <capaciteMax>12</capaciteMax>
+            <inscrits>10</inscrits>
+        </seance>
+
+        <seance id="SE5">
+            <activiteRef ref="A5"/>
+            <coachRef ref="C1"/>
+            <salleRef ref="S1"/>
+            <jour>Mercredi</jour>
+            <heure>07:00</heure>
+            <capaciteMax>20</capaciteMax>
+            <inscrits>16</inscrits>
+        </seance>
+
+        <seance id="SE6">
+            <activiteRef ref="A6"/>
+            <coachRef ref="C5"/>
+            <salleRef ref="S2"/>
+            <jour>Mercredi</jour>
+            <heure>17:00</heure>
+            <capaciteMax>15</capaciteMax>
+            <inscrits>15</inscrits>
+        </seance>
+
+        <seance id="SE7">
+            <activiteRef ref="A7"/>
+            <coachRef ref="C2"/>
+            <salleRef ref="S3"/>
+            <jour>Jeudi</jour>
+            <heure>10:00</heure>
+            <capaciteMax>20</capaciteMax>
+            <inscrits>12</inscrits>
+        </seance>
+
+        <seance id="SE8">
+            <activiteRef ref="A8"/>
+            <coachRef ref="C4"/>
+            <salleRef ref="S2"/>
+            <jour>Jeudi</jour>
+            <heure>19:00</heure>
+            <capaciteMax>30</capaciteMax>
+            <inscrits>28</inscrits>
+        </seance>
+
+        <seance id="SE9">
+            <activiteRef ref="A1"/>
+            <coachRef ref="C5"/>
+            <salleRef ref="S2"/>
+            <jour>Vendredi</jour>
+            <heure>08:00</heure>
+            <capaciteMax>20</capaciteMax>
+            <inscrits>14</inscrits>
+        </seance>
+
+        <seance id="SE10">
+            <activiteRef ref="A4"/>
+            <coachRef ref="C3"/>
+            <salleRef ref="S1"/>
+            <jour>Samedi</jour>
+            <heure>10:00</heure>
+            <capaciteMax>12</capaciteMax>
+            <inscrits>12</inscrits>
+        </seance>
+    </seances>
+
+
+    <!-- =============================== -->
+    <!-- 💰 PAIEMENTS                    -->
+    <!-- =============================== -->
+    <paiements>
+        <paiement id="P1">
+            <membreRef ref="M1"/>
+            <montant>1200.00</montant>
+            <date>2025-01-15</date>
+            <methode>carte bancaire</methode>
+            <statut>payé</statut>
+        </paiement>
+
+        <paiement id="P2">
+            <membreRef ref="M2"/>
+            <montant>400.00</montant>
+            <date>2025-02-10</date>
+            <methode>espèces</methode>
+            <statut>payé</statut>
+        </paiement>
+
+        <paiement id="P3">
+            <membreRef ref="M3"/>
+            <montant>1200.00</montant>
+            <date>2024-11-05</date>
+            <methode>virement</methode>
+            <statut>payé</statut>
+        </paiement>
+
+        <paiement id="P4">
+            <membreRef ref="M4"/>
+            <montant>150.00</montant>
+            <date>2025-04-01</date>
+            <methode>carte bancaire</methode>
+            <statut>payé</statut>
+        </paiement>
+
+        <paiement id="P5">
+            <membreRef ref="M5"/>
+            <montant>1200.00</montant>
+            <date>2024-06-20</date>
+            <methode>carte bancaire</methode>
+            <statut>payé</statut>
+        </paiement>
+
+        <paiement id="P6">
+            <membreRef ref="M6"/>
+            <montant>400.00</montant>
+            <date>2025-04-10</date>
+            <methode>espèces</methode>
+            <statut>payé</statut>
+        </paiement>
+
+        <paiement id="P7">
+            <membreRef ref="M7"/>
+            <montant>1200.00</montant>
+            <date>2024-09-01</date>
+            <methode>virement</methode>
+            <statut>payé</statut>
+        </paiement>
+
+        <paiement id="P8">
+            <membreRef ref="M8"/>
+            <montant>150.00</montant>
+            <date>2025-01-20</date>
+            <methode>carte bancaire</methode>
+            <statut>en attente</statut>
+        </paiement>
+
+        <paiement id="P9">
+            <membreRef ref="M1"/>
+            <montant>50.00</montant>
+            <date>2025-03-15</date>
+            <methode>espèces</methode>
+            <statut>payé</statut>
+        </paiement>
+    </paiements>
+
+
+    <!-- =============================== -->
+    <!-- ⭐ AVIS / REVIEWS               -->
+    <!-- =============================== -->
+    <avis>
+        <avisCoach id="AV1">
+            <membreRef ref="M1"/>
+            <coachRef ref="C1"/>
+            <note>5</note>
+            <commentaire>Coach exceptionnel ! Très motivant et professionnel. J'ai gagné 8kg de muscle en 3 mois.</commentaire>
+            <date>2025-04-15</date>
+        </avisCoach>
+
+        <avisCoach id="AV2">
+            <membreRef ref="M2"/>
+            <coachRef ref="C4"/>
+            <note>5</note>
+            <commentaire>Les cours de HIIT sont incroyables ! Ines sait comment nous pousser à nos limites.</commentaire>
+            <date>2025-04-10</date>
+        </avisCoach>
+
+        <avisCoach id="AV3">
+            <membreRef ref="M4"/>
+            <coachRef ref="C2"/>
+            <note>5</note>
+            <commentaire>Salma est une excellente professeure de yoga. Très zen et attentive à chaque élève.</commentaire>
+            <date>2025-04-20</date>
+        </avisCoach>
+
+        <avisCoach id="AV4">
+            <membreRef ref="M3"/>
+            <coachRef ref="C3"/>
+            <note>4</note>
+            <commentaire>Super coach de boxe, technique impeccable. Les cours sont intenses mais top.</commentaire>
+            <date>2025-03-28</date>
+        </avisCoach>
+
+        <avisCoach id="AV5">
+            <membreRef ref="M7"/>
+            <coachRef ref="C5"/>
+            <note>5</note>
+            <commentaire>Le meilleur coach CrossFit que j'ai eu. Programmes variés et résultats garantis.</commentaire>
+            <date>2025-04-05</date>
+        </avisCoach>
+
+        <avisCoach id="AV6">
+            <membreRef ref="M6"/>
+            <coachRef ref="C2"/>
+            <note>4</note>
+            <commentaire>Cours de Pilates très bien structurés. Je me sens beaucoup mieux dans mon corps.</commentaire>
+            <date>2025-04-22</date>
+        </avisCoach>
+    </avis>
+
+</salleDeSportSystem>

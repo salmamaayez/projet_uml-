@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ================================================ -->
+<!-- 🏋️ XSD Schema - Gestion Salle de Sport          -->
+<!-- Schéma riche avec types, contraintes et clés    -->
+<!-- ================================================ -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+
+    <!-- Type pour email -->
+    <xs:simpleType name="emailType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour téléphone -->
+    <xs:simpleType name="telephoneType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\+216\s\d{2}\s\d{3}\s\d{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour le sexe -->
+    <xs:simpleType name="sexeType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="homme"/>
+            <xs:enumeration value="femme"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour statut membre -->
+    <xs:simpleType name="statutMembreType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="actif"/>
+            <xs:enumeration value="inactif"/>
+            <xs:enumeration value="suspendu"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour type d'activité -->
+    <xs:simpleType name="typeActiviteType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="cardio"/>
+            <xs:enumeration value="musculation"/>
+            <xs:enumeration value="combat"/>
+            <xs:enumeration value="aquatique"/>
+            <xs:enumeration value="yoga"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour niveau -->
+    <xs:simpleType name="niveauType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="débutant"/>
+            <xs:enumeration value="intermédiaire"/>
+            <xs:enumeration value="avancé"/>
+            <xs:enumeration value="tous niveaux"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour type d'abonnement -->
+    <xs:simpleType name="typeAbonnementType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="mensuel"/>
+            <xs:enumeration value="trimestriel"/>
+            <xs:enumeration value="annuel"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour statut abonnement -->
+    <xs:simpleType name="statutAbonnementType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="actif"/>
+            <xs:enumeration value="expiré"/>
+            <xs:enumeration value="suspendu"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour méthode de paiement -->
+    <xs:simpleType name="methodePaiementType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="carte bancaire"/>
+            <xs:enumeration value="espèces"/>
+            <xs:enumeration value="virement"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour statut paiement -->
+    <xs:simpleType name="statutPaiementType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="payé"/>
+            <xs:enumeration value="en attente"/>
+            <xs:enumeration value="remboursé"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour jour de la semaine -->
+    <xs:simpleType name="jourType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Lundi"/>
+            <xs:enumeration value="Mardi"/>
+            <xs:enumeration value="Mercredi"/>
+            <xs:enumeration value="Jeudi"/>
+            <xs:enumeration value="Vendredi"/>
+            <xs:enumeration value="Samedi"/>
+            <xs:enumeration value="Dimanche"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour heure (HH:MM) -->
+    <xs:simpleType name="heureType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="([01]\d|2[0-3]):[0-5]\d"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour rating (0.0 - 5.0) -->
+    <xs:simpleType name="ratingType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour note (1-5) -->
+    <xs:simpleType name="noteType">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Type pour prix positif -->
+    <xs:simpleType name="prixType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+
+    <xs:element name="salleDeSportSystem">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="salles" type="sallesType"/>
+                <xs:element name="activites" type="activitesType"/>
+                <xs:element name="coachs" type="coachsType"/>
+                <xs:element name="membres" type="membresType"/>
+                <xs:element name="abonnements" type="abonnementsType"/>
+                <xs:element name="seances" type="seancesType"/>
+                <xs:element name="paiements" type="paiementsType"/>
+                <xs:element name="avis" type="avisType"/>
+            </xs:sequence>
+        </xs:complexType>
+
+        <!-- ===== CLÉS PRIMAIRES ===== -->
+        <xs:key name="salleKey">
+            <xs:selector xpath="salles/salle"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:key name="activiteKey">
+            <xs:selector xpath="activites/activite"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:key name="coachKey">
+            <xs:selector xpath="coachs/coach"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:key name="membreKey">
+            <xs:selector xpath="membres/membre"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+
+        <!-- ===== CLÉS ÉTRANGÈRES (keyref) ===== -->
+        <xs:keyref name="coachSalleRef" refer="salleKey">
+            <xs:selector xpath="coachs/coach/salleRef"/>
+            <xs:field xpath="@ref"/>
+        </xs:keyref>
+        <xs:keyref name="abonnementMembreRef" refer="membreKey">
+            <xs:selector xpath="abonnements/abonnement/membreRef"/>
+            <xs:field xpath="@ref"/>
+        </xs:keyref>
+        <xs:keyref name="abonnementSalleRef" refer="salleKey">
+            <xs:selector xpath="abonnements/abonnement/salleRef"/>
+            <xs:field xpath="@ref"/>
+        </xs:keyref>
+        <xs:keyref name="seanceActiviteRef" refer="activiteKey">
+            <xs:selector xpath="seances/seance/activiteRef"/>
+            <xs:field xpath="@ref"/>
+        </xs:keyref>
+        <xs:keyref name="seanceCoachRef" refer="coachKey">
+            <xs:selector xpath="seances/seance/coachRef"/>
+            <xs:field xpath="@ref"/>
+        </xs:keyref>
+        <xs:keyref name="seanceSalleRef" refer="salleKey">
+            <xs:selector xpath="seances/seance/salleRef"/>
+            <xs:field xpath="@ref"/>
+        </xs:keyref>
+        <xs:keyref name="paiementMembreRef" refer="membreKey">
+            <xs:selector xpath="paiements/paiement/membreRef"/>
+            <xs:field xpath="@ref"/>
+        </xs:keyref>
+        <xs:keyref name="avisMembreRef" refer="membreKey">
+            <xs:selector xpath="avis/avisCoach/membreRef"/>
+            <xs:field xpath="@ref"/>
+        </xs:keyref>
+        <xs:keyref name="avisCoachRef" refer="coachKey">
+            <xs:selector xpath="avis/avisCoach/coachRef"/>
+            <xs:field xpath="@ref"/>
+        </xs:keyref>
+    </xs:element>
+
+
+
+    <!-- ========== SALLES ========== -->
+    <xs:complexType name="sallesType">
+        <xs:sequence>
+            <xs:element name="salle" type="salleType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="salleType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="adresse" type="xs:string"/>
+            <xs:element name="ville" type="xs:string"/>
+            <xs:element name="telephone" type="telephoneType"/>
+            <xs:element name="capacite" type="xs:positiveInteger"/>
+            <xs:element name="horaires" type="horairesType"/>
+            <xs:element name="equipements" type="equipementsType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="horairesType">
+        <xs:sequence>
+            <xs:element name="ouverture" type="heureType"/>
+            <xs:element name="fermeture" type="heureType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="equipementsType">
+        <xs:sequence>
+            <xs:element name="equipement" type="xs:string" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ========== ACTIVITÉS ========== -->
+    <xs:complexType name="activitesType">
+        <xs:sequence>
+            <xs:element name="activite" type="activiteType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="activiteType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="type" type="typeActiviteType"/>
+            <xs:element name="niveau" type="niveauType"/>
+            <xs:element name="duree" type="xs:positiveInteger"/>
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="caloriesBrulees" type="xs:positiveInteger"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+
+    <!-- ========== COACHS ========== -->
+    <xs:complexType name="coachsType">
+        <xs:sequence>
+            <xs:element name="coach" type="coachType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="coachType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="specialite" type="xs:string"/>
+            <xs:element name="certification" type="xs:string"/>
+            <xs:element name="experience" type="xs:positiveInteger"/>
+            <xs:element name="rating" type="ratingType"/>
+            <xs:element name="telephone" type="telephoneType"/>
+            <xs:element name="salleRef" type="refType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+
+    <!-- ========== MEMBRES ========== -->
+    <xs:complexType name="membresType">
+        <xs:sequence>
+            <xs:element name="membre" type="membreType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="membreType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="prenom" type="xs:string"/>
+            <xs:element name="email" type="emailType"/>
+            <xs:element name="telephone" type="telephoneType"/>
+            <xs:element name="dateInscription" type="xs:date"/>
+            <xs:element name="dateNaissance" type="xs:date"/>
+            <xs:element name="sexe" type="sexeType"/>
+            <xs:element name="statut" type="statutMembreType"/>
+            <xs:element name="objectif" type="xs:string"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+
+    <!-- ========== ABONNEMENTS ========== -->
+    <xs:complexType name="abonnementsType">
+        <xs:sequence>
+            <xs:element name="abonnement" type="abonnementType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="abonnementType">
+        <xs:sequence>
+            <xs:element name="membreRef" type="refType"/>
+            <xs:element name="salleRef" type="refType"/>
+            <xs:element name="type" type="typeAbonnementType"/>
+            <xs:element name="prix" type="prixType"/>
+            <xs:element name="dateDebut" type="xs:date"/>
+            <xs:element name="dateFin" type="xs:date"/>
+            <xs:element name="statut" type="statutAbonnementType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+
+    <!-- ========== SÉANCES ========== -->
+    <xs:complexType name="seancesType">
+        <xs:sequence>
+            <xs:element name="seance" type="seanceType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="seanceType">
+        <xs:sequence>
+            <xs:element name="activiteRef" type="refType"/>
+            <xs:element name="coachRef" type="refType"/>
+            <xs:element name="salleRef" type="refType"/>
+            <xs:element name="jour" type="jourType"/>
+            <xs:element name="heure" type="heureType"/>
+            <xs:element name="capaciteMax" type="xs:positiveInteger"/>
+            <xs:element name="inscrits" type="xs:nonNegativeInteger"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+
+    <!-- ========== PAIEMENTS ========== -->
+    <xs:complexType name="paiementsType">
+        <xs:sequence>
+            <xs:element name="paiement" type="paiementType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="paiementType">
+        <xs:sequence>
+            <xs:element name="membreRef" type="refType"/>
+            <xs:element name="montant" type="prixType"/>
+            <xs:element name="date" type="xs:date"/>
+            <xs:element name="methode" type="methodePaiementType"/>
+            <xs:element name="statut" type="statutPaiementType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+
+    <!-- ========== AVIS ========== -->
+    <xs:complexType name="avisType">
+        <xs:sequence>
+            <xs:element name="avisCoach" type="avisCoachType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="avisCoachType">
+        <xs:sequence>
+            <xs:element name="membreRef" type="refType"/>
+            <xs:element name="coachRef" type="refType"/>
+            <xs:element name="note" type="noteType"/>
+            <xs:element name="commentaire" type="xs:string"/>
+            <xs:element name="date" type="xs:date"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+
+    <!-- ========== TYPE RÉFÉRENCE ========== -->
+    <xs:complexType name="refType">
+        <xs:attribute name="ref" type="xs:IDREF" use="required"/>
+    </xs:complexType>
+
+</xs:schema>
